@@ -1,0 +1,1061 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Gembel Yang Ternyata Bos</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap');
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    background:#080808;
+    color:#eeeeee;
+    font-family:'Poppins',sans-serif;
+    overflow-x:hidden;
+}
+
+/* BACKGROUND */
+body::before{
+    content:"";
+    position:fixed;
+    width:500px;
+    height:500px;
+    background:#67452d;
+    filter:blur(170px);
+    opacity:.16;
+    top:-250px;
+    left:-200px;
+    z-index:-1;
+}
+
+body::after{
+    content:"";
+    position:fixed;
+    width:450px;
+    height:450px;
+    background:#263b4c;
+    filter:blur(170px);
+    opacity:.12;
+    bottom:-250px;
+    right:-200px;
+    z-index:-1;
+}
+
+/* HERO */
+.hero{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    padding:30px;
+    position:relative;
+}
+
+.hero-content{
+    max-width:850px;
+}
+
+.label{
+    font-size:10px;
+    letter-spacing:6px;
+    color:#888;
+    text-transform:uppercase;
+    margin-bottom:25px;
+}
+
+.hero h1{
+    font-family:'Cormorant Garamond',serif;
+    font-size:clamp(60px,11vw,120px);
+    line-height:.82;
+    font-weight:500;
+}
+
+.hero h1 span{
+    display:block;
+    color:#ae8c6c;
+    font-style:italic;
+}
+
+.hero-text{
+    max-width:620px;
+    margin:40px auto;
+    color:#999;
+    font-size:14px;
+    line-height:2;
+}
+
+.btn{
+    display:inline-block;
+    color:#eee;
+    border:1px solid #444;
+    padding:15px 35px;
+    border-radius:50px;
+    text-decoration:none;
+    font-size:10px;
+    letter-spacing:3px;
+    transition:.4s;
+}
+
+.btn:hover{
+    background:#eee;
+    color:#080808;
+}
+
+.scroll{
+    position:absolute;
+    bottom:25px;
+    left:50%;
+    transform:translateX(-50%);
+    font-size:9px;
+    color:#555;
+    letter-spacing:4px;
+}
+
+/* STORY */
+.story{
+    max-width:850px;
+    margin:auto;
+    padding:120px 25px;
+}
+
+.story-header{
+    text-align:center;
+    margin-bottom:120px;
+}
+
+.story-header small{
+    color:#9b7c60;
+    font-size:10px;
+    letter-spacing:5px;
+}
+
+.story-header h2{
+    font-family:'Cormorant Garamond',serif;
+    font-size:55px;
+    font-weight:500;
+    margin-top:15px;
+}
+
+/* CHAPTER */
+.chapter{
+    margin-bottom:120px;
+    opacity:0;
+    transform:translateY(50px);
+    transition:1s ease;
+}
+
+.chapter.show{
+    opacity:1;
+    transform:translateY(0);
+}
+
+.chapter-number{
+    font-size:10px;
+    color:#98765a;
+    letter-spacing:4px;
+    margin-bottom:15px;
+}
+
+.chapter h3{
+    font-family:'Cormorant Garamond',serif;
+    font-size:46px;
+    font-weight:500;
+    margin-bottom:30px;
+}
+
+.chapter p{
+    color:#aaa;
+    font-size:15px;
+    line-height:2.15;
+    margin-bottom:22px;
+}
+
+.dialog{
+    margin:30px 0;
+    padding:25px;
+    background:rgba(255,255,255,.035);
+    border-left:2px solid #806348;
+}
+
+.dialog strong{
+    display:block;
+    color:#b69a7d;
+    margin-bottom:8px;
+}
+
+.dialog p{
+    margin:0;
+    color:#ccc;
+}
+
+/* QUOTE */
+.quote{
+    margin:55px 0;
+    padding:35px 30px;
+    border-left:1px solid #99785d;
+    background:rgba(255,255,255,.025);
+}
+
+.quote p{
+    font-family:'Cormorant Garamond',serif;
+    font-size:29px;
+    line-height:1.55;
+    color:#ddd;
+    font-style:italic;
+}
+
+/* REVEAL */
+.reveal{
+    text-align:center;
+    margin:100px 0;
+    padding:80px 25px;
+    border-top:1px solid #222;
+    border-bottom:1px solid #222;
+}
+
+.reveal small{
+    color:#8d6f55;
+    letter-spacing:5px;
+    font-size:9px;
+}
+
+.reveal h2{
+    font-family:'Cormorant Garamond',serif;
+    font-size:52px;
+    font-weight:500;
+    margin:20px 0;
+}
+
+.reveal p{
+    color:#888;
+    font-size:13px;
+    line-height:2;
+}
+
+/* ENDING */
+.ending{
+    text-align:center;
+    padding:110px 20px;
+}
+
+.ending small{
+    color:#8f7056;
+    letter-spacing:5px;
+    font-size:9px;
+}
+
+.ending h2{
+    font-family:'Cormorant Garamond',serif;
+    font-size:55px;
+    font-weight:500;
+    margin:20px 0 35px;
+}
+
+.ending p{
+    max-width:650px;
+    margin:0 auto 25px;
+    color:#999;
+    font-size:14px;
+    line-height:2.1;
+}
+
+.final-quote{
+    max-width:700px;
+    margin:60px auto 0;
+    font-family:'Cormorant Garamond',serif;
+    font-size:31px;
+    line-height:1.6;
+    color:#c5aa90;
+    font-style:italic;
+}
+
+.signature{
+    margin-top:45px;
+    color:#666;
+    font-family:'Cormorant Garamond',serif;
+    font-size:23px;
+}
+
+/* FOOTER */
+footer{
+    text-align:center;
+    border-top:1px solid #171717;
+    padding:35px;
+    color:#444;
+    font-size:9px;
+    letter-spacing:3px;
+}
+
+/* MOBILE */
+@media(max-width:600px){
+
+    .hero h1{
+        font-size:68px;
+    }
+
+    .hero-text{
+        font-size:13px;
+    }
+
+    .story{
+        padding:80px 20px;
+    }
+
+    .story-header h2{
+        font-size:43px;
+    }
+
+    .chapter h3{
+        font-size:36px;
+    }
+
+    .chapter p{
+        font-size:14px;
+    }
+
+    .quote p{
+        font-size:25px;
+    }
+
+    .reveal h2{
+        font-size:40px;
+    }
+
+    .ending h2{
+        font-size:43px;
+    }
+
+    .final-quote{
+        font-size:26px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+
+<!-- HERO -->
+
+<section class="hero">
+
+<div class="hero-content">
+
+<div class="label">
+- Sebuah Cerita Karangan Buatan Barat -
+</div>
+
+<h1>
+Gembel Yang
+<span>Ternyata Bos</span>
+</h1>
+
+<p class="hero-text">
+Dia Memliki Jabatan & Uang & Kehidupan Yang Hampir Sepurna 
+Tetapi Satu Hal Tidak Pernah Dia Miliki:
+Kepastian Bahwa Seseorang Mencintainya Karena irinya,
+Bukan Karena Hartanya.
+</p>
+
+<a href="#cerita" class="btn">
+MULAI MEMBACA
+</a>
+
+</div>
+
+<div class="scroll">
+SCROLL ↓
+</div>
+
+</section>
+
+
+<!-- STORY -->
+
+<main class="story" id="cerita">
+
+<div class="story-header">
+
+<small>THE STORY</small>
+
+<h2>
+Cinta Yang Tidak Melihat Harta
+</h2>
+
+</div>
+
+
+<!-- BAB 1 -->
+
+<section class="chapter">
+
+<div class="chapter-number">
+BAB 01 — RAHASIA
+</div>
+
+<h3>
+Pemuda Yang Memiliki Segalanya
+</h3>
+
+<p>
+Namanya <strong>Borjong</strong>.
+Di mata banyak orang, hidup Rian terlihat sempurna.
+</p>
+
+<p>
+Dia masih muda, memiliki jabatan sebagai CO di perusahaan
+LTB yang bergerak di bidang pertuakan.
+</p>
+
+<p>
+Mobil bagus.
+Pakaian bagus.
+Tempat tinggal nyaman.
+Uang yang cukup untuk membeli hampir semua
+yang dia inginkan.
+</p>
+
+<p>
+Tetapi ada satu hal yang tidak bisa dibeli dengan uang.
+</p>
+
+<p>
+Cinta yang tulus.
+</p>
+
+<p>
+Semakin lama Rian justru semakin curiga kepada
+orang-orang yang mendekatinya.
+</p>
+
+<p>
+Apakah mereka menyukai dirinya?
+</p>
+
+<p>
+Atau hanya menyukai apa yang dia miliki?
+</p>
+
+</section>
+
+
+<!-- BAB 2 -->
+
+<section class="chapter">
+
+<div class="chapter-number">
+BAB 02 — KEPUTUSAN
+</div>
+
+<h3>
+Sebuah Penyamaran Yang Tidak Masuk Akal
+</h3>
+
+<p>
+Suatu malam,Borjong membuat keputusan yang bahkan
+tidak pernah terpikirkan sebelumnya.
+</p>
+
+<p>
+Dia akan menyamar.
+</p>
+
+<p>
+Bukan sebagai orang biasa.
+</p>
+
+<p>
+Tetapi sebagai seorang lelaki miskin yang hidup
+di jalanan.
+</p>
+
+<p>
+Pakaian lusuh.
+Sandal tua.
+Rambut dibuat berantakan.
+Wajah dibuat kusam.
+</p>
+
+<p>
+Tidak ada mobil.
+Tidak ada jam mahal.
+Tidak ada jabatan.
+Tidak ada satu pun tanda bahwa dirinya
+sebenarnya seorang CO perusahaan.
+</p>
+
+<div class="quote">
+
+<p>
+"Aku ingin tahu...
+kalau semua hartaku hilang,
+apakah masih ada wanita yang mau melihatku
+sebagai seorang manusia?"
+</p>
+
+</div>
+
+</section>
+
+
+<!-- BAB 3 -->
+
+<section class="chapter">
+
+<div class="chapter-number">
+BAB 03 — DUNIA YANG BERBEDA
+</div>
+
+<h3>
+Untuk Pertama Kalinya Dia Diremehkan
+</h3>
+
+<p>
+Ketika keluar dengan penyamarannya,
+Borjong merasakan sesuatu yang belum pernah
+dia rasakan sebelumnya.
+</p>
+
+<p>
+Orang-orang menghindarinya.
+</p>
+
+<p>
+Sebagian menutup hidung ketika melewatinya.
+</p>
+
+<p>
+Ada yang memandang rendah.
+</p>
+
+<p>
+Ada pula yang menyuruhnya pergi.
+</p>
+
+<p>
+Tidak ada yang tahu bahwa lelaki lusuh
+yang mereka hina itu sebenarnya memiliki
+jabatan tinggi dan kehidupan yang jauh
+berbeda dari penampilannya.
+</p>
+
+<p>
+Namun Borjong tetap bertahan.
+</p>
+
+</section>
+
+
+<!-- BAB 4 -->
+
+<section class="chapter">
+
+<div class="chapter-number">
+BAB 04 — WANITA ITU
+</div>
+
+<h3>
+Seseorang Yang Berbeda
+</h3>
+
+<p>
+Suatu sore, Borjong bertemu dengan seorang wanita
+bernama <strong>Rosmalia</strong>.
+</p>
+
+<p>
+Rosmalia melihat Borjong duduk sendirian di pinggir jalan.
+</p>
+
+<p>
+Tidak seperti orang lain,
+Sarah tidak pergi.
+</p>
+
+<div class="dialog">
+
+<strong>Rosmalia</strong>
+
+<p>
+"Sudah makan hari ini?"
+</p>
+
+</div>
+
+<p>
+Borjong pun terdiam.
+</p>
+
+<p>
+Sudah lama tidak ada seseorang yang bertanya
+kepadanya dengan ketulusan seperti itu.
+</p>
+
+<div class="dialog">
+
+<strong>Borjong</strong>
+
+<p>
+"Belum."
+</p>
+
+</div>
+
+<div class="dialog">
+
+<strong>Rosmalia</strong>
+
+<p>
+"Tunggu sebentar. Aku belikan makanan."
+</p>
+
+</div>
+
+<p>
+Rosmalia pergi dan kembali membawa makanan.
+</p>
+
+<p>
+Tidak banyak.
+Tidak mewah.
+</p>
+
+<p>
+Tetapi bagi Borjong,
+makanan sederhana itu terasa jauh lebih mahal
+daripada makanan mahal yang biasa dia makan.
+</p>
+
+</section>
+
+
+<!-- BAB 5 -->
+
+<section class="chapter">
+
+<div class="chapter-number">
+BAB 05 — PERASAAN
+</div>
+
+<h3>
+Dia Mulai Jatuh Cinta
+</h3>
+
+<p>
+Hari-hari berikutnya,
+Borjong dan Rosmalia semakin sering bertemu.
+</p>
+
+<p>
+Rosmalia tidak pernah bertanya berapa uang
+yang Borjong miliki.
+</p>
+
+<p>
+Tidak pernah bertanya tentang mobil.
+</p>
+
+<p>
+Tidak pernah bertanya tentang jabatan.
+</p>
+
+<p>
+Dia hanya berbicara.
+</p>
+
+<p>
+Mendengarkan.
+</p>
+
+<p>
+Dan memperlakukan Borjong seperti manusia biasa.
+</p>
+
+<p>
+Tanpa sadar,
+Borjong mulai benar-benar jatuh cinta.
+</p>
+
+<div class="quote">
+
+<p>
+"Untuk pertama kalinya,
+aku merasa ada seseorang yang melihat diriku,
+bukan apa yang ada di belakang diriku."
+</p>
+
+</div>
+
+</section>
+
+
+<!-- BAB 6 -->
+
+<section class="chapter">
+
+<div class="chapter-number">
+BAB 06 — UJIAN
+</div>
+
+<h3>
+Ketika Orang Kaya Datang
+</h3>
+
+<p>
+Suatu hari,
+Borjong sengaja kembali menemui Rosmalia
+dengan penampilan aslinya.
+</p>
+
+<p>
+Pakaian rapi.
+Mobil mewah.
+Jam tangan mahal.
+</p>
+
+<p>
+Rosmalia tidak mengenalinya.
+</p>
+
+<p>
+Borjong kemudian bertanya kepadanya.
+</p>
+
+<div class="dialog">
+
+<strong>Borjong</strong>
+
+<p>
+"Kalau ada lelaki kaya yang datang,
+apakah kamu akan memilih dia?"
+</p>
+
+</div>
+
+<div class="dialog">
+
+<strong>Rosmalia</strong>
+
+<p>
+"Kalau dia baik, mungkin iya.
+Tapi kalau dia cuma punya uang,
+aku tidak tertarik."
+</p>
+
+</div>
+
+<p>
+Jawaban itu membuat Borjong terdiam.
+</p>
+
+<p>
+Untuk pertama kalinya,
+dia merasa yakin bahwa Rosmalia mungkin
+benar-benar berbeda.
+</p>
+
+</section>
+
+
+<!-- REVEAL -->
+
+<section class="reveal">
+
+<small>THE TRUTH</small>
+
+<h2>
+Tetapi Ada Satu Hal yang Rosmalia Tidak Tahu
+</h2>
+
+<p>
+Lelaki yang selama ini dia kenal sebagai
+seorang gembel ternyata bukan orang biasa.
+</p>
+
+</section>
+
+
+<!-- BAB 7 -->
+
+<section class="chapter">
+
+<div class="chapter-number">
+BAB 07 — IDENTITAS
+</div>
+
+<h3>
+Kebenaran Akhirnya Terbongkar
+</h3>
+
+<p>
+Suatu pagi,
+Rosmalia mendapat undangan untuk menghadiri
+sebuah acara perusahaan.
+</p>
+
+<p>
+Dia datang tanpa mengetahui siapa
+pemilik acara tersebut.
+</p>
+
+<p>
+Ketika pintu ruangan terbuka,
+semua orang berdiri.
+</p>
+
+<p>
+Seorang lelaki berjalan masuk
+dengan pakaian formal.
+</p>
+
+<p>
+Semua orang memanggilnya:
+</p>
+
+<div class="quote">
+
+<p>
+"Selamat datang, Pak Borjong."
+</p>
+
+</div>
+
+<p>
+Rosmalia pun terdiam.
+</p>
+
+<p>
+Wajahnya berubah.
+</p>
+
+<p>
+Dia mengenal lelaki itu.
+</p>
+
+<p>
+Lelaki yang berdiri di depan semua orang
+adalah lelaki yang selama ini dia kenal
+sebagai seorang gembel.
+</p>
+
+<div class="dialog">
+
+<strong>Rosmalia</strong>
+
+<p>
+"Kamu... Borjong?"
+</p>
+
+</div>
+
+<div class="dialog">
+
+<strong>Borjong</strong>
+
+<p>
+"Iya."
+</p>
+
+</div>
+
+<div class="dialog">
+
+<strong>Rosmalia</strong>
+
+<p>
+"Jadi selama ini kamu bukan..."
+</p>
+
+</div>
+
+<div class="dialog">
+
+<strong>Borjong</strong>
+
+<p>
+"Bukan. Aku hanya ingin tahu
+apakah ada seseorang yang mau menerima aku
+ketika aku tidak punya apa-apa."
+</p>
+
+</div>
+
+</section>
+
+
+<!-- BAB 8 -->
+
+<section class="chapter">
+
+<div class="chapter-number">
+BAB 08 — JAWABAN
+</div>
+
+<h3>
+"Aku Tidak Pernah Melihat Hartamu"
+</h3>
+
+<p>
+Rosmalia terdiam cukup lama.
+</p>
+
+<p>
+Kemudian dia menatap Borjong.
+</p>
+
+<div class="dialog">
+
+<strong>Rosmaila</strong>
+
+<p>
+"Aku tidak pernah peduli kamu siapa."
+</p>
+
+</div>
+
+<div class="dialog">
+
+<strong>Rosmaila</strong>
+
+<p>
+"Waktu aku melihat kamu pertama kali,
+yang aku lihat cuma seseorang yang membutuhkan
+pertolongan."
+</p>
+
+</div>
+
+<div class="dialog">
+
+<strong>Rosmaila</strong>
+
+<p>
+"Aku tidak tahu kamu punya perusahaan.
+Aku tidak tahu kamu punya uang.
+Aku bahkan tidak tahu kamu seorang CO."
+</p>
+
+</div>
+
+<div class="dialog">
+
+<strong>Rosmaila</strong>
+
+<p>
+"Kalau kamu benar-benar ingin tahu
+apakah aku menyukaimu karena harta,
+jawabannya tidak."
+</p>
+
+</div>
+
+<p>
+Borjong hanya diam.
+</p>
+
+<p>
+Untuk pertama kalinya dalam hidupnya,
+dia tidak merasa perlu menyembunyikan
+siapa dirinya.
+</p>
+
+</section>
+
+
+<!-- ENDING -->
+
+<section class="ending">
+
+<small>EPILOG</small>
+
+<h2>
+Akhir Dari Sebuah Penyamaran
+</h2>
+
+<p>
+Borjong akhirnya berhenti menjadi lelaki
+yang bersembunyi di balik pakaian lusuh.
+</p>
+
+<p>
+Dia kembali menjadi dirinya sendiri.
+</p>
+
+<p>
+Tetapi kali ini,
+dia tidak lagi takut bahwa seseorang
+mencintainya hanya karena jabatan dan harta.
+</p>
+
+<p>
+Karena dia sudah menemukan seseorang
+yang mengenalnya ketika dirinya tidak memiliki
+apa pun untuk dibanggakan.
+</p>
+
+<div class="final-quote">
+
+"Kalau suatu hari semua hartaku hilang,
+aku tidak takut lagi.
+
+Karena aku sudah tahu,
+ada seseorang yang pernah memilihku
+ketika dia mengira aku tidak punya apa-apa."
+
+</div>
+
+<div class="signature">
+— Borjong,Lelaki Yang Menyamar Demi Menemukan Cinta —
+</div>
+
+</section>
+
+</main>
+
+
+<footer>
+GEMBEL YANG TERNYATA BOS • KARANGAN BARAT 2026
+</footer>
+
+
+<script>
+
+const chapters =
+document.querySelectorAll('.chapter');
+
+const observer =
+new IntersectionObserver((entries)=>{
+
+entries.forEach(entry=>{
+
+if(entry.isIntersecting){
+entry.target.classList.add('show');
+}
+
+});
+
+},{
+threshold:0.12
+});
+
+chapters.forEach(chapter=>{
+observer.observe(chapter);
+});
+
+</script>
+
+</body>
+</html>
